@@ -244,10 +244,10 @@
     const c2 = cv.getContext("2d");
     const label = $("[data-preview-label]", preview);
     const palettes = [
-      ["#1b22c9", "#ff4d6d", "#ffffff"],
-      ["#0a0d3d", "#cdf1e3", "#d9dcff"],
-      ["#ff4d6d", "#ffffff", "#1b22c9"],
-      ["#111111", "#fff0b3", "#ecdcff"],
+      ["#0f172a", "#2dd4bf", "#faf8f5"],
+      ["#0f766e", "#faf8f5", "#99f6e4"],
+      ["#1e293b", "#cbd5e1", "#e9e2d6"],
+      ["#f0ece5", "#0f172a", "#0f766e"],
     ];
     const paint = (seed, pi) => {
       const r = rng(seed);

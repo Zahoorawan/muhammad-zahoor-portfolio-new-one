@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, so it loads fast
 - **The name denoises.** On load, the name in the hero starts as random characters and settles letter by letter, the way a diffusion model turns noise into an image. A small "sampling · step 000/050" counter runs alongside it.
 - **A latent field.** Behind the hero, a grid of points drifts like noise and snaps into order around the cursor.
 - **Skills as tokens.** The toolkit is drawn the way a tokenizer shows text: each skill is a coloured token with an id on hover.
-- One cobalt ink on white, cobalt bands top and bottom, one pink-red accent. Type is Fraunces (display), Schibsted Grotesk (text) and JetBrains Mono (numbers), with the name in Urdu Nastaliq as a quiet detail.
+- Navy ink on a warm off-white, navy bands top and bottom, one deep teal accent. Type is Fraunces (display), Schibsted Grotesk (text) and JetBrains Mono (numbers), with the name in Urdu Nastaliq as a quiet detail.
 - Light and dark themes, full keyboard support, and every animation turns off for people who set "reduce motion".
 
 ## Run it locally
