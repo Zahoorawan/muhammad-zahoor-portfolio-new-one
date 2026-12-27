@@ -1,28 +1,28 @@
 /* ─────────────────────────────────────────────
    Muhammad Zahoor — portfolio
-   Navy ink on warm off-white, navy bands, one deep teal accent.
+   All light: white and off-white, near-black ink, one slate-blue accent.
    ───────────────────────────────────────────── */
 
 :root {
-  /* navy ink on warm off-white, navy bands, one deep teal accent */
-  --bg: #faf8f5;
-  --soft: #f0ece5;
-  --ink: #0f172a;
-  --ink-2: #475569;
-  --muted: #5b6474;
-  --line: #e2ddd4;
-  --band: #0f172a;
-  --band-ink: #faf8f5;
-  --band-soft: rgba(250, 248, 245, 0.72);
-  --band-line: rgba(250, 248, 245, 0.18);
-  --accent: #0f766e;
-  --band-accent: #2dd4bf;
+  /* all light: white and soft off-white, near-black ink, one quiet slate-blue accent */
+  --bg: #ffffff;
+  --soft: #f7f7f5;
+  --ink: #111111;
+  --ink-2: #4b5563;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --band: #f7f7f5;
+  --band-ink: #111111;
+  --band-soft: #5f6672;
+  --band-line: #e5e7eb;
+  --accent: #3b5b7a;
+  --band-accent: #3b5b7a;
 
-  --t-genai: #cfe8e4;
-  --t-ml: #e2e8f0;
-  --t-lang: #e9e2d6;
-  --t-data: #dbe4ee;
-  --t-ship: #e6e1ea;
+  --t-genai: #e4ebf2;
+  --t-ml: #ecefe9;
+  --t-lang: #f1ede6;
+  --t-data: #e8edf4;
+  --t-ship: #eeeaf1;
 
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -33,43 +33,8 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
 
+  /* the site is light by design, in every theme */
   color-scheme: light;
-}
-
-/* night: same palette, deep navy ground */
-:root[data-theme="dark"] {
-  --bg: #0b1220;
-  --soft: #131c2e;
-  --ink: #e8e6e1;
-  --ink-2: #a9b3c2;
-  --muted: #8d97a8;
-  --line: rgba(232, 230, 225, 0.14);
-  --band: #111b30;
-  --accent: #2dd4bf;
-  --t-genai: rgba(45, 212, 191, 0.22);
-  --t-ml: rgba(148, 163, 184, 0.24);
-  --t-lang: rgba(214, 196, 168, 0.22);
-  --t-data: rgba(125, 160, 205, 0.24);
-  --t-ship: rgba(180, 165, 200, 0.22);
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1220;
-    --soft: #131c2e;
-    --ink: #e8e6e1;
-    --ink-2: #a9b3c2;
-    --muted: #8d97a8;
-    --line: rgba(232, 230, 225, 0.14);
-    --band: #111b30;
-    --accent: #2dd4bf;
-    --t-genai: rgba(45, 212, 191, 0.22);
-    --t-ml: rgba(148, 163, 184, 0.24);
-    --t-lang: rgba(214, 196, 168, 0.22);
-    --t-data: rgba(125, 160, 205, 0.24);
-    --t-ship: rgba(180, 165, 200, 0.22);
-    color-scheme: dark;
-  }
 }
 
 *,
@@ -95,7 +60,6 @@ body {
 }
 
 ::selection { background: var(--accent); color: #fff; }
-.hero ::selection, .contact ::selection { background: var(--band-accent); color: var(--band); }
 
 a { color: inherit; text-decoration: none; }
 a:focus-visible,
@@ -235,6 +199,7 @@ button:focus-visible {
   isolation: isolate;
   background: var(--band);
   color: var(--band-ink);
+  border-bottom: 1px solid var(--line);
 }
 .hero__field {
   position: absolute;
@@ -453,7 +418,7 @@ button:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--ink);
+  background: var(--soft);
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform 0.6s var(--ease);
@@ -476,11 +441,11 @@ button:focus-visible {
   transform: translate(-0.4em, 0.4em);
   opacity: 0;
   transition: transform 0.5s var(--ease), opacity 0.4s;
-  color: var(--band-accent);
+  color: var(--accent);
 }
 
 .work__link:hover,
-.work__link:focus-visible { color: var(--bg); }
+.work__link:focus-visible { color: var(--ink); }
 .work__link:hover::before,
 .work__link:focus-visible::before { transform: scaleY(1); transform-origin: top; }
 .work__link:hover .work__title,
@@ -488,7 +453,7 @@ button:focus-visible {
 .work__link:hover .work__kind,
 .work__link:hover .work__year,
 .work__link:focus-visible .work__kind,
-.work__link:focus-visible .work__year { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.work__link:focus-visible .work__year { color: var(--ink-2); }
 .work__link:hover .work__arrow,
 .work__link:focus-visible .work__arrow { transform: none; opacity: 1; }
 
@@ -510,16 +475,19 @@ button:focus-visible {
   width: 100%;
   height: auto;
   border-radius: 4px;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 50px -24px rgba(17, 17, 17, 0.28);
 }
 .work__preview span {
   position: absolute;
   left: 0.75rem;
   bottom: 0.6rem;
-  color: #fff;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
   font-family: var(--serif);
-  font-size: 1.1rem;
-  text-shadow: 0 1px 8px rgba(0,0,0,.4);
+  font-size: 1rem;
 }
 
 @media (max-width: 860px) {

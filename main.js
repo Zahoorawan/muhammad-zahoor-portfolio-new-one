@@ -141,7 +141,7 @@
           const amp = 9 * k;
           const ox = (n1 + n2 * 0.6) * amp;
           const oy = (n2 - n1 * 0.5) * amp;
-          const a = 0.16 + (1 - k) * 0.6 + (n2 + 1) * 0.05;
+          const a = 0.1 + (1 - k) * 0.55 + (n2 + 1) * 0.04;
           ctx.globalAlpha = a;
           const s = 1.3 + (1 - k) * 0.9;
           ctx.fillRect(px + ox - s / 2, py + oy - s / 2, s, s);
@@ -244,10 +244,10 @@
     const c2 = cv.getContext("2d");
     const label = $("[data-preview-label]", preview);
     const palettes = [
-      ["#0f172a", "#2dd4bf", "#faf8f5"],
-      ["#0f766e", "#faf8f5", "#99f6e4"],
-      ["#1e293b", "#cbd5e1", "#e9e2d6"],
-      ["#f0ece5", "#0f172a", "#0f766e"],
+      ["#f7f7f5", "#3b5b7a", "#111111"],
+      ["#eef1f4", "#334155", "#9aa9b8"],
+      ["#ffffff", "#111111", "#3b5b7a"],
+      ["#f1ede6", "#3b5b7a", "#6b7280"],
     ];
     const paint = (seed, pi) => {
       const r = rng(seed);
