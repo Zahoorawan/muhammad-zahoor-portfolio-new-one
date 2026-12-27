@@ -539,9 +539,9 @@ button:focus-visible {
   padding: 0;
   list-style: none;
   font-family: var(--serif);
-  font-size: clamp(1.8rem, 4.6vw, 4.2rem);
+  font-size: clamp(1.25rem, 2.6vw, 2.3rem);
   font-weight: 360;
-  line-height: 1.25;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   font-variation-settings: "opsz" 96;
 }
@@ -894,3 +894,54 @@ button:focus-visible {
   .hero__name { transform: none; opacity: 1; }
   .path__row::before, .about__facts div::before { transform: scaleX(1); }
 }
+
+/* ───────── ABOUT: photo + text ───────── */
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.about__photo {
+  margin: 0;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--soft);
+  aspect-ratio: 4 / 5;
+  max-width: 460px;
+}
+.about__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.02);
+  transform: scale(1.08);
+  transition: transform 1.6s var(--ease), filter 0.6s;
+}
+.js .about__photo[data-reveal] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0 round 14px); transition: clip-path 1.3s var(--ease); }
+.js .about__photo.is-in { clip-path: inset(0 0 0 0 round 14px); }
+.about__photo.is-in img { transform: scale(1); }
+.about__photo:hover img { filter: none; transform: scale(1.025); }
+.about__text { display: grid; gap: 2rem; }
+.about__body { display: grid; gap: 1rem; max-width: 60ch; color: var(--ink-2); font-size: 1.05rem; }
+.about__body p { margin: 0; }
+.about__body strong { color: var(--ink); font-weight: 600; }
+.about__facts dd { font-size: 1.02rem; line-height: 1.35; }
+@media (max-width: 860px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__photo { max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .about__photo[data-reveal] { clip-path: none; }
+  .about__photo img { transform: none; }
+}
+
+.work__more { margin: 1.75rem 0 0; font-weight: 500; }
+.work__more a { border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color 0.3s, color 0.3s; }
+.work__more a:hover { color: var(--accent); border-color: var(--accent); }
+.work__more span { color: var(--accent); }
+
+.contact__lead { margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; max-width: 46ch; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); color: var(--band-soft); }
+.contact__mail { margin-top: 1.25rem; }

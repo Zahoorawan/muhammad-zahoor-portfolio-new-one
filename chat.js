@@ -47,7 +47,7 @@ root.innerHTML = `
     <ol class="bot__log" aria-live="polite" data-log></ol>
     <div class="bot__chips" data-chips>
       <button type="button">Who is ${PROFILE.firstName}?</button>
-      <button type="button">What does he work on?</button>
+      <button type="button">What is FinAI?</button>
       <button type="button">How can I contact him?</button>
       <button type="button">How was this site built?</button>
     </div>
@@ -197,29 +197,49 @@ const localAnswer = (raw) => {
   const notYet = (what) => `${n}'s ${what} aren't on the site yet. His LinkedIn has the full picture, and there's a link in the contact section.`;
 
   if (/^(hi|hello|hey|salam|assalam|good (morning|afternoon|evening))\b/.test(q))
-    return `Hello! This is ${P.name}'s portfolio. He's an ${P.role}. Ask me about his work, his skills or how to reach him.`;
+    return `Hello! This is ${P.name}'s portfolio. He's an ${P.role} in ${P.location}. Ask me about his projects, his skills or how to reach him.`;
   if (/\bwho\b|\bwhose\b|introduce|his name|tell me about (him|muhammad|zahoor)|about (him|muhammad|zahoor)\b/.test(q))
-    return P.about || `This is the portfolio of ${P.name}, an ${P.role}. He builds with generative AI, and this site walks through his work, his path and his toolkit.`;
+    return `This is the portfolio of ${P.name}, an ${P.role} from ${P.location}. He works with LLMs, RAG and AI agents, plus deep learning and computer vision, and he's building FinAI as his final-year project.`;
   if (has(q, "contact", "email", "reach", "hire", "linkedin", "get in touch", "message him", "talk to him"))
-    return `${P.email ? `You can email him at ${P.email}, or` : "You can"} reach ${n} on LinkedIn or GitHub. Both links are in the contact section at the bottom of the page.`;
+    return `${P.email ? `You can email him at ${P.email}. Otherwise, ` : ""}The best way to reach ${n} is a message on LinkedIn. He's open to ${P.openTo}. The links are in the contact section at the bottom of the page.`;
   if (has(q, "site", "website", "built", "design", "animation", "made this"))
     return `${P.site.built} ${P.site.ideas[0]} ${P.site.ideas[2]}`;
   if (has(q, "skill", "stack", "tools", "technolog", "language", "framework"))
-    return P.skills.length ? `${n} works with ${join(P.skills.slice(0, 8))}.` : notYet("skills");
+    return P.skills.length ? `${n} works with ${join(["Python", "PyTorch", "LangChain", "RAG", "AI agents", "computer vision", "scikit-learn", "React"])}. His full list of ${P.skills.length} skills is in the Toolkit section.` : notYet("skills");
   if (has(q, "project", "work on", "working on", "his work", "work does"))
     return P.projects.length
-      ? `Some of ${n}'s work: ${join(P.projects.slice(0, 3).map((p) => p.title))}. You'll find them under Selected work.`
+      ? `${n}'s main project is ${P.projects[0].title}, ${P.projects[0].what} He has also built ${join(P.projects.slice(1).map((p) => p.title))}. They're all under Selected work, with links to GitHub.`
       : `${n} works in generative AI. ${notYet("project write-ups")}`;
   if (has(q, "experience", "job", "career", "company", "worked", "employ", "role"))
     return P.experience.length
       ? `${n} has worked as ${join(P.experience.slice(0, 2).map((e) => `${e.role} at ${e.company}`))}.`
-      : `${n} is an ${P.role}. ${notYet("past roles")}`;
+      : `${n} is a computer science student and an ${P.role}, so his experience so far is in projects like FinAI rather than jobs. He's open to ${P.openTo}.`;
   if (has(q, "study", "education", "degree", "university", "school", "college"))
-    return P.education.length ? `${n} studied ${join(P.education.map((e) => `${e.title} at ${e.school}`))}.` : notYet("education details");
+    return P.education.length ? `${n} is studying for a ${P.education[0].title} at ${P.education[0].school}, ${P.education[0].when}, ${P.education[0].note}.` : notYet("education details");
+  if (has(q, "hobby", "hobbies", "sport", "free time", "cricket", "football"))
+    return P.interests;
+  if (has(q, "finai", "fin ai", "finance"))
+    return `FinAI is ${P.projects[0].what}`;
   if (has(q, "where", "location", "based", "live", "country", "city"))
     return P.location ? `${n} is based in ${P.location}.` : `${n}'s location isn't on the site yet; LinkedIn is the best place to check.`;
-  if (has(q, "ai", "generative", "llm", "machine learning", "model"))
-    return `That's ${n}'s field: he's an ${P.role}. Even this site plays with the idea, with a name that resolves out of noise like a diffusion model.`;
+  const terms = {
+    "rag": "RAG, retrieval-augmented generation, lets a language model look up relevant documents first and answer from them, so its answers stay grounded.",
+    "retrieval": "Retrieval-augmented generation lets a language model look up relevant documents first and answer from them, so its answers stay grounded.",
+    "llm": "A large language model is a neural network trained on huge amounts of text to understand and generate language. Chat assistants are built on them.",
+    "language model": "A large language model is a neural network trained on huge amounts of text to understand and generate language. Chat assistants are built on them.",
+    "agent": "An AI agent is a model that can plan steps and use tools, like search or code, to finish a task rather than just answer once.",
+    "cnn": "A convolutional neural network learns visual patterns, from edges up to whole objects, which makes it the workhorse of image classification.",
+    "convolution": "A convolutional neural network learns visual patterns, from edges up to whole objects, which makes it the workhorse of image classification.",
+    "rnn": "A recurrent neural network reads sequences one step at a time and carries a memory forward, which suits text and time series.",
+    "computer vision": "Computer vision teaches machines to understand images and video, like classifying photos or spotting defects.",
+    "fine-tun": "Fine-tuning takes a pretrained model and trains it a little more on your own data so it fits a specific task.",
+    "fine tun": "Fine-tuning takes a pretrained model and trains it a little more on your own data so it fits a specific task.",
+    "embedding": "An embedding turns text or images into a list of numbers so that similar things sit close together, which powers search and RAG.",
+  };
+  const key = Object.keys(terms).find((k) => new RegExp(`\\b${k}`).test(q));
+  if (key) return `${terms[key]} It's one of the areas ${n} works in.`;
+  if (/\b(ai|generative|machine learning|deep learning)\b/.test(q))
+    return `That's ${n}'s field. He works with large language models, RAG and AI agents, and with deep learning for computer vision. Even this site plays with the idea: his name resolves out of noise like a diffusion model.`;
   return `Good question. I'm best on ${n} and this portfolio, so try asking about his work, his skills or how to contact him.`;
 };
 

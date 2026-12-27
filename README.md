@@ -39,16 +39,14 @@ Optional: `CHAT_MODEL` picks the model (default `claude-opus-5-6`, which needs y
 
 To try it locally with the function: `npx vercel dev` with `ANTHROPIC_API_KEY` set in your shell.
 
-## Fill in your details
+## Updating your details
 
-Everything still waiting for real content has `class="fill"` and shows a dashed underline. Search `index.html` for `fill`, replace the text, and remove the class.
+The content comes from Muhammad's LinkedIn profile (December 2026): About, projects, education and skills, plus his profile photo in `assets/zahoor.jpg`.
 
-- **About:** the paragraph under "The short version", plus "Based in" and "Open to".
-- **Work:** one `<li class="work__item">` per project. Put the project link in `href`. `data-seed` changes its generative preview.
-- **Path:** one `<li class="path__row">` per role or degree.
-- **Toolkit:** one `<li>` per skill. `data-group` picks the colour: `genai`, `ml`, `lang`, `data` or `ship`.
-- **Contact:** your email in the `mailto:` link.
-- **Assistant:** put the same details in `profile.js`, so the chatbot knows them too.
+- **Page text:** edit `index.html` (About, Selected work, Path so far, Toolkit, Contact).
+- **Chatbot:** edit `profile.js` with the same facts, so the assistant knows them too.
+- **Skills:** one `<li>` per skill in the Toolkit. `data-group` picks the colour: `genai`, `ml`, `lang`, `data` or `ship`.
+- **Projects:** one `<li class="work__item">` each, linking to its GitHub repo. `data-seed` changes its generative preview.
 
 ## Deploy on GitHub Pages (free, without AI answers)
 
