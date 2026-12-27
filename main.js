@@ -179,6 +179,7 @@
     nav.classList.toggle("is-hidden", y > lastY && y > window.innerHeight * 0.6);
     if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     lastY = y;
+    if (hero && !reduce) hero.style.setProperty("--hp", Math.min(1, y / (window.innerHeight * 0.9)).toFixed(3));
     litWords();
     ticking = false;
   };
@@ -305,6 +306,25 @@
     if (count) count.textContent = items.length;
     const tio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tokens.classList.add("is-in"); tio.disconnect(); } }, { threshold: 0.2 });
     tio.observe(tokens);
+  }
+
+  /* ───────── 7b. Cursor ring that grows over anything you can press ───────── */
+  const ring = $("[data-cursor]");
+  if (ring && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let rx = -100, ry = -100, cx = -100, cy = -100, live = false;
+    const follow = () => {
+      cx += (rx - cx) * 0.2; cy += (ry - cy) * 0.2;
+      ring.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      requestAnimationFrame(follow);
+    };
+    window.addEventListener("pointermove", (e) => {
+      rx = e.clientX; ry = e.clientY;
+      if (!live) { live = true; cx = rx; cy = ry; ring.classList.add("is-on"); requestAnimationFrame(follow); }
+      const hot = e.target.closest && e.target.closest("a, button, input, [data-tokens] li");
+      ring.classList.toggle("is-big", !!hot);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => ring.classList.remove("is-on"));
+    document.addEventListener("pointerenter", () => live && ring.classList.add("is-on"));
   }
 
   /* ───────── 8. Contact: live local clock (Pakistan) and a magnetic email link ───────── */
