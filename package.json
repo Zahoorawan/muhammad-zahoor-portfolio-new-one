@@ -1,0 +1,9 @@
+{
+  "name": "muhammad-zahoor-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Static portfolio site with a serverless chat assistant (api/chat.js).",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}
