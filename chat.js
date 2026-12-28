@@ -1,6 +1,6 @@
 /* Portfolio assistant: live chat and voice chat, with an avatar that talks while it answers. */
-import { PROFILE } from "./profile.js";
-import { CHAT_ENDPOINT } from "./site-config.js";
+import { PROFILE } from "./profile.js?v=4";
+import { CHAT_ENDPOINT } from "./site-config.js?v=4";
 
 // Where live answers come from: the setting in site-config.js, or this site's own
 // /api/chat when it runs on Vercel. With neither, answers come from profile.js.

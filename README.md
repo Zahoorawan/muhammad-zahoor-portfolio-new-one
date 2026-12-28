@@ -59,3 +59,7 @@ The content comes from Muhammad's LinkedIn profile (December 2026): About, proje
 GitHub Pages serves the site but can't run the chat function, so for live answers it calls your Vercel copy (step 4 above).
 
 If you move it to your own domain, update the `canonical` and `og:url` addresses at the top of `index.html`.
+
+## Updating the live site
+
+Browsers keep the old CSS and JavaScript for a while. After changing `styles.css`, `main.js`, `chat.js`, `profile.js` or `site-config.js`, bump the `?v=` number where they're loaded (in `index.html`, and the two imports at the top of `chat.js`).
