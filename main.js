@@ -200,16 +200,25 @@
   $$("main section[id]").forEach((s) => spy.observe(s));
 
   /* ───────── 4. Reveal on enter ───────── */
+  // Clip-path reveals start with no visible area, and an IntersectionObserver never
+  // sees an element it can't see, so those are watched through their parent.
+  const clipped = (el) => el.matches('[data-reveal="wipe"], .about__photo');
+  const waiting = new Map();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      (waiting.get(e.target) || []).forEach((el) => el.classList.add("is-in"));
+      waiting.delete(e.target);
+      io.unobserve(e.target);
     });
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
-  $$("[data-reveal]").forEach((el, i) => {
+  $$("[data-reveal]").forEach((el) => {
     const sib = el.parentElement ? [...el.parentElement.children].filter((c) => c.hasAttribute("data-reveal")) : [];
     const idx = sib.indexOf(el);
     if (idx > 0) el.style.setProperty("--d", `${Math.min(idx, 6) * 0.07}s`);
-    io.observe(el);
+    const target = clipped(el) ? el.parentElement : el;
+    if (!waiting.has(target)) { waiting.set(target, []); io.observe(target); }
+    waiting.get(target).push(el);
   });
 
   /* ───────── 5. About: words light up as you read down the page ───────── */
