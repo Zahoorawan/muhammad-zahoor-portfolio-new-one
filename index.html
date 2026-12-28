@@ -81,6 +81,12 @@
         <span class="hero__line hero__line--italic" data-denoise="Zahoor"></span><span class="hero__dot" aria-hidden="true">.</span>
       </h1>
 
+      <ul class="hero__chips" aria-hidden="true">
+        <li style="--x:-58%;--y:-30%;--d:0s">LLMs</li>
+        <li style="--x:78%;--y:-12%;--d:.6s">RAG</li>
+        <li style="--x:-66%;--y:58%;--d:1.2s">AI agents</li>
+        <li style="--x:70%;--y:76%;--d:1.8s">Computer vision</li>
+      </ul>
       <figure class="hero__photo">
         <img src="assets/zahoor.jpg" width="720" height="900" alt="Portrait of Muhammad Zahoor" fetchpriority="high" decoding="async" />
       </figure>
@@ -95,8 +101,12 @@
       </div>
     </section>
 
+    <div class="ticker" aria-hidden="true">
+      <ul class="ticker__track"><li>Generative AI</li><li>LLMs</li><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>Prompt Engineering</li><li>Transformers</li><li>Hugging Face</li><li>Vector Databases</li><li>PyTorch</li><li>Computer Vision</li><li>Deep Learning</li><li>CNNs</li><li>Scikit-learn</li><li>Python</li><li>React</li><li>Docker</li><li>Generative AI</li><li>LLMs</li><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>Prompt Engineering</li><li>Transformers</li><li>Hugging Face</li><li>Vector Databases</li><li>PyTorch</li><li>Computer Vision</li><li>Deep Learning</li><li>CNNs</li><li>Scikit-learn</li><li>Python</li><li>React</li><li>Docker</li></ul>
+    </div>
+
     <!-- ───────────── ABOUT ───────────── -->
-    <section class="section about" id="about" aria-labelledby="about-h">
+    <section class="section about has-net" id="about" aria-labelledby="about-h">
       <header class="section__head">
         <h2 id="about-h" class="section__title" data-reveal="wipe">The short version</h2>
       </header>
@@ -123,53 +133,142 @@
       </dl>
     </section>
 
+    <!-- ───────────── WHAT I BUILD ───────────── -->
+    <section class="section build" id="build" aria-labelledby="build-h">
+      <header class="section__head build__head">
+        <h2 id="build-h" class="section__title" data-reveal="wipe">What I build</h2>
+        <ul class="build__stats" data-reveal>
+          <li><b data-count="4">4</b> projects on GitHub</li>
+          <li><b data-count="36">36</b> skills</li>
+          <li><b>BS CS</b> class of 2027</li>
+        </ul>
+      </header>
+      <ol class="build__grid">
+        <li class="build__item" data-reveal>
+          <svg class="build__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="6" y="10" width="40" height="28" rx="8"/><path d="M14 44l6-6"/><path d="M15 22h22M15 29h14"/>
+            <rect x="26" y="30" width="32" height="22" rx="7" class="fill"/><path d="M33 39h18M33 45h11" class="ink"/>
+          </svg>
+          <h3>LLM apps, RAG and agents</h3>
+          <p>Assistants that answer from your own data, call tools and take actions, like the money assistant inside FinAI.</p>
+          <p class="build__tags">LangChain · embeddings · vector databases · prompt engineering</p>
+        </li>
+        <li class="build__item" data-reveal>
+          <svg class="build__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="6" y="8" width="52" height="40" rx="8"/><circle cx="22" cy="24" r="6"/><path d="M8 42l14-12 10 8 10-10 14 12"/>
+            <rect x="30" y="16" width="22" height="18" rx="3" class="box"/><path d="M20 56h24"/>
+          </svg>
+          <h3>Computer vision</h3>
+          <p>Models that see: telling real images from AI-generated ones, and finding defects on industrial steel.</p>
+          <p class="build__tags">CNNs · YOLO · PyTorch · image classification</p>
+        </li>
+        <li class="build__item" data-reveal>
+          <svg class="build__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="6" y="10" width="52" height="38" rx="7"/><path d="M6 20h52"/><circle cx="13" cy="15" r="1.6" class="dot"/><circle cx="19" cy="15" r="1.6" class="dot"/>
+            <path d="M14 40l8-9 7 5 10-11 11 8" class="ink"/><path d="M22 56h20M32 48v8"/>
+          </svg>
+          <h3>AI-powered web apps</h3>
+          <p>Putting models behind clean interfaces people enjoy, with forecasting, analytics and dashboards in React.</p>
+          <p class="build__tags">React · FastAPI · PostgreSQL · Docker</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- ───────────── WORK ───────────── -->
-    <section class="section work" id="work" aria-labelledby="work-h">
+    <section class="section work has-grid" id="work" aria-labelledby="work-h">
       <header class="section__head">
         <h2 id="work-h" class="section__title" data-reveal="wipe">Selected work</h2>
       </header>
 
-      <ol class="work__list">
-        <li class="work__item" data-reveal data-seed="11">
-          <a href="https://github.com/Zahoorawan/FINAI" class="work__link" target="_blank" rel="noopener">
-            <span class="work__title">FinAI</span>
-            <span class="work__kind">AI-powered financial management, my final-year project</span>
-            <span class="mono work__year">2026</span>
-            <span class="work__arrow" aria-hidden="true">↗</span>
+      <ol class="cards">
+        <li class="card card--wide" data-reveal>
+          <a href="https://github.com/Zahoorawan/FINAI" target="_blank" rel="noopener" class="card__link">
+            <figure class="card__media card__media--finai">
+              <img src="assets/projects/finai-forecast.jpg" width="1100" height="531" loading="lazy" decoding="async"
+                   alt="FinAI forecasting chart: a month's spending so far, the projected month-end with an 80% range, and the actual result" />
+              <span class="card__logo" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1F6B4A"/><path d="M11 7v18" stroke="#E9A497" stroke-width="2"/><path d="M14 11h10M14 16h10M14 21h7" stroke="#FDFBF7" stroke-width="2" stroke-linecap="round"/></svg>
+                FinAI
+              </span>
+            </figure>
+            <div class="card__body">
+              <h3 class="card__title">FinAI</h3>
+              <p class="card__kind">AI personal finance assistant for Pakistan and my final-year project. It reads bank and wallet SMS and statements into one ledger, then categorises, forecasts, flags unusual spending and answers questions by text, live voice and WhatsApp.</p>
+              <p class="card__meta"><span class="mono">2026</span><span>Python · FastAPI · React · forecasting · LLM agent</span><span class="card__arrow" aria-hidden="true">↗</span></p>
+            </div>
           </a>
         </li>
-        <li class="work__item" data-reveal data-seed="27">
-          <a href="https://github.com/Zahoorawan/ai-image-detector" class="work__link" target="_blank" rel="noopener">
-            <span class="work__title">AI Image Detector</span>
-            <span class="work__kind">A CNN that tells real images from AI-generated ones</span>
-            <span class="mono work__year">2026</span>
-            <span class="work__arrow" aria-hidden="true">↗</span>
+        <li class="card" data-reveal>
+          <a href="https://github.com/Zahoorawan/ai-image-detector" target="_blank" rel="noopener" class="card__link">
+            <figure class="card__media card__media--scan">
+              <img src="assets/projects/ai-detector-sample.jpg" width="900" height="750" loading="lazy" decoding="async"
+                   alt="A sample image from the project's test set: a golden retriever lying on grass" />
+              <span class="scan" aria-hidden="true"><i></i></span>
+              <span class="card__tag mono" aria-hidden="true">Real or AI-generated?</span>
+            </figure>
+            <div class="card__body">
+              <h3 class="card__title">AI Image Detector</h3>
+              <p class="card__kind">A CNN in PyTorch, trained on the CIFAKE dataset, that classifies an image as real or AI-generated.</p>
+              <p class="card__meta"><span class="mono">2026</span><span>PyTorch · CNN · CIFAKE</span><span class="card__arrow" aria-hidden="true">↗</span></p>
+            </div>
           </a>
         </li>
-        <li class="work__item" data-reveal data-seed="43">
-          <a href="https://github.com/Zahoorawan/industrial-steel-defect-detection" class="work__link" target="_blank" rel="noopener">
-            <span class="work__title">Steel Defect Detection</span>
-            <span class="work__kind">Computer vision for spotting defects in industrial steel</span>
-            <span class="mono work__year">2026</span>
-            <span class="work__arrow" aria-hidden="true">↗</span>
+        <li class="card" data-reveal>
+          <a href="https://github.com/Zahoorawan/industrial-steel-defect-detection" target="_blank" rel="noopener" class="card__link">
+            <figure class="card__media card__media--steel">
+              <svg class="steel" viewBox="0 0 900 750" role="img" aria-label="Illustration of a steel surface with defects outlined by detection boxes labelled scratches, inclusion and pitted surface">
+                <defs>
+                  <linearGradient id="st-g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#d7dbe0"/><stop offset=".45" stop-color="#b8bec6"/><stop offset=".55" stop-color="#c9ced4"/><stop offset="1" stop-color="#9aa2ac"/>
+                  </linearGradient>
+                  <filter id="st-n"><feTurbulence type="fractalNoise" baseFrequency=".9 .02" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .22  0 0 0 0 .25  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+                </defs>
+                <rect width="900" height="750" fill="url(#st-g)"/>
+                <rect width="900" height="750" fill="#000" filter="url(#st-n)"/>
+                <g stroke="#5b636d" stroke-linecap="round" fill="none" opacity=".85">
+                  <path d="M120 180 L360 140" stroke-width="3"/><path d="M150 205 L330 172" stroke-width="1.6"/><path d="M140 160 L250 141" stroke-width="1.2"/>
+                </g>
+                <g fill="#4e555e" opacity=".8">
+                  <circle cx="610" cy="470" r="6"/><circle cx="640" cy="492" r="4"/><circle cx="592" cy="505" r="5"/><circle cx="660" cy="455" r="3.5"/><circle cx="625" cy="525" r="4.5"/><circle cx="676" cy="512" r="3"/>
+                </g>
+                <path d="M250 520 q40 -30 85 -8 t70 20 q-35 40 -90 30 t-65 -42z" fill="#6c737c" opacity=".7"/>
+                <g fill="none" stroke-width="4">
+                  <rect x="100" y="115" width="285" height="115" rx="6" stroke="#3b5b7a"/>
+                  <rect x="230" y="480" width="200" height="110" rx="6" stroke="#c2410c"/>
+                  <rect x="570" y="430" width="130" height="120" rx="6" stroke="#15803d"/>
+                </g>
+                <g font-family="JetBrains Mono, monospace" font-size="24" font-weight="500" fill="#fff">
+                  <rect x="100" y="79" width="140" height="34" rx="5" fill="#3b5b7a"/><text x="112" y="104">scratches</text>
+                  <rect x="230" y="444" width="140" height="34" rx="5" fill="#c2410c"/><text x="242" y="469">inclusion</text>
+                  <rect x="570" y="394" width="215" height="34" rx="5" fill="#15803d"/><text x="582" y="419">pitted surface</text>
+                </g>
+              </svg>
+            </figure>
+            <div class="card__body">
+              <h3 class="card__title">Steel Defect Detection</h3>
+              <p class="card__kind">YOLO and PyTorch find and box six kinds of surface defect in industrial steel, with a Streamlit app for uploading images.</p>
+              <p class="card__meta"><span class="mono">2026</span><span>YOLO · PyTorch · Streamlit</span><span class="card__arrow" aria-hidden="true">↗</span></p>
+            </div>
           </a>
         </li>
-        <li class="work__item" data-reveal data-seed="68">
-          <a href="https://github.com/Zahoorawan/cifar10-mlp-vs-cnn" class="work__link" target="_blank" rel="noopener">
-            <span class="work__title">CIFAR-10: MLP vs CNN</span>
-            <span class="work__kind">Two PyTorch networks compared on image classification</span>
-            <span class="mono work__year">2026</span>
-            <span class="work__arrow" aria-hidden="true">↗</span>
+        <li class="card" data-reveal>
+          <a href="https://github.com/Zahoorawan/cifar10-mlp-vs-cnn" target="_blank" rel="noopener" class="card__link">
+            <figure class="card__media card__media--swap">
+              <img src="assets/projects/cifar10-samples.jpg" width="1100" height="500" loading="lazy" decoding="async"
+                   alt="Ten CIFAR-10 sample images with their labels, from the project notebook" />
+              <img class="card__alt" src="assets/projects/cifar10-predictions.jpg" width="1100" height="479" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+              <span class="card__tag mono" aria-hidden="true">Hover for predictions</span>
+            </figure>
+            <div class="card__body">
+              <h3 class="card__title">CIFAR-10: MLP vs CNN</h3>
+              <p class="card__kind">Two PyTorch networks, a basic MLP and a CNN, compared on CIFAR-10 image classification.</p>
+              <p class="card__meta"><span class="mono">2026</span><span>PyTorch · MLP · CNN</span><span class="card__arrow" aria-hidden="true">↗</span></p>
+            </div>
           </a>
         </li>
       </ol>
 
       <p class="work__more"><a href="https://github.com/Zahoorawan" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">↗</span></a></p>
-
-      <div class="work__preview" data-preview aria-hidden="true">
-        <canvas width="320" height="220"></canvas>
-        <span data-preview-label></span>
-      </div>
     </section>
 
     <!-- ───────────── PATH (experience + education) ───────────── -->
@@ -199,7 +298,7 @@
     </section>
 
     <!-- ───────────── TOOLKIT (tokenizer view) ───────────── -->
-    <section class="section toolkit" id="toolkit" aria-labelledby="toolkit-h">
+    <section class="section toolkit has-attn" id="toolkit" aria-labelledby="toolkit-h">
       <header class="section__head">
         <h2 id="toolkit-h" class="section__title" data-reveal="wipe">Toolkit</h2>
       </header>
@@ -258,7 +357,7 @@
     </section>
 
     <!-- ───────────── CONTACT ───────────── -->
-    <section class="section contact" id="contact" aria-labelledby="contact-h">
+    <section class="section contact has-net-big" id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h" class="contact__title" data-reveal="wipe">
         Let’s <em>talk</em>.
       </h2>

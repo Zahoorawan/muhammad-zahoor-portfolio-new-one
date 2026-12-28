@@ -28,11 +28,11 @@ export const PROFILE = {
   // { title, what, year, link }
   projects: [
     { title: "FinAI", year: "Dec 2026 to now", link: "https://github.com/Zahoorawan/FINAI",
-      what: "his final-year project at Abasyn University: an AI-powered financial management system with LLM-based financial assistance, expense forecasting, anomaly detection and interactive analytics, built with Python and machine learning." },
+      what: "his final-year project at Abasyn University: an AI personal finance assistant for Pakistan. It reads bank and wallet SMS, PDF and CSV statements and manual entries into one ledger, categorises spending, forecasts the month, warns about budgets and unusual activity, and answers questions by text, live voice and WhatsApp. Built with Python, FastAPI, PostgreSQL and a React web app." },
     { title: "AI Image Detector", year: "Oct 2026 to now", link: "https://github.com/Zahoorawan/ai-image-detector",
       what: "a CNN-based image classifier trained on the CIFAKE dataset to tell real images from AI-generated ones, in Python." },
     { title: "Industrial Steel Defect Detection", year: "Oct 2026 to now", link: "https://github.com/Zahoorawan/industrial-steel-defect-detection",
-      what: "a computer vision project for detecting defects in industrial steel, built with Python." },
+      what: "a YOLO and PyTorch computer vision project that detects and boxes six kinds of steel surface defect (crazing, inclusion, patches, pitted surface, rolled-in scale and scratches), with a Streamlit app for uploading images." },
     { title: "CIFAR-10: MLP vs CNN", year: "Oct 2026 to now", link: "https://github.com/Zahoorawan/cifar10-mlp-vs-cnn",
       what: "CIFAR-10 image classification in PyTorch, comparing a basic neural network (MLP) with a convolutional neural network (CNN)." },
   ],

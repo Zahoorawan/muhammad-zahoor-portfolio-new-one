@@ -168,6 +168,7 @@
   }
 
   /* ───────── 3. Nav: hide on scroll down, show on scroll up, progress line, active section ───────── */
+  const netSecs = $$(".has-net");
   const nav = $("[data-nav]");
   const bar = $("[data-progress]");
   let lastY = window.scrollY, ticking = false;
@@ -180,6 +181,10 @@
     if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     lastY = y;
     if (hero && !reduce) hero.style.setProperty("--hp", Math.min(1, y / (window.innerHeight * 0.9)).toFixed(3));
+    if (!reduce) netSecs.forEach((sec) => {
+      const b = sec.getBoundingClientRect();
+      sec.style.setProperty("--sp", ((window.innerHeight - b.top) / (window.innerHeight + b.height) - 0.5).toFixed(3));
+    });
     litWords();
     ticking = false;
   };
@@ -237,60 +242,6 @@
     words.forEach((w, i) => w.classList.toggle("is-lit", i < n));
   }
   litWords();
-
-  /* ───────── 6. Work: a generative preview card follows the cursor ───────── */
-  const preview = $("[data-preview]");
-  if (preview && !reduce && window.matchMedia("(hover: hover)").matches) {
-    const cv = $("canvas", preview);
-    const c2 = cv.getContext("2d");
-    const label = $("[data-preview-label]", preview);
-    const palettes = [
-      ["#f7f7f5", "#3b5b7a", "#111111"],
-      ["#eef1f4", "#334155", "#9aa9b8"],
-      ["#ffffff", "#111111", "#3b5b7a"],
-      ["#f1ede6", "#3b5b7a", "#6b7280"],
-    ];
-    const paint = (seed, pi) => {
-      const r = rng(seed);
-      const [bg, a, b] = palettes[pi % palettes.length];
-      const W = cv.width, H = cv.height;
-      c2.fillStyle = bg; c2.fillRect(0, 0, W, H);
-      c2.lineWidth = 1.1;
-      // flow-field strands
-      for (let i = 0; i < 140; i++) {
-        let x = r() * W, y = r() * H;
-        c2.strokeStyle = r() > 0.7 ? a : b;
-        c2.globalAlpha = 0.25 + r() * 0.6;
-        c2.beginPath(); c2.moveTo(x, y);
-        for (let s = 0; s < 40; s++) {
-          const ang = Math.sin(x * 0.012 + seed) * 2 + Math.cos(y * 0.015 - seed * 0.3) * 2;
-          x += Math.cos(ang) * 3; y += Math.sin(ang) * 3;
-          c2.lineTo(x, y);
-        }
-        c2.stroke();
-      }
-      c2.globalAlpha = 1;
-    };
-
-    let px = 0, py = 0, cx = 0, cy = 0, on = false, raf = 0;
-    const loop = () => {
-      cx += (px - cx) * 0.16; cy += (py - cy) * 0.16;
-      preview.style.left = cx + "px"; preview.style.top = cy + "px";
-      if (on || Math.abs(px - cx) > 0.5) raf = requestAnimationFrame(loop);
-    };
-    $$(".work__item").forEach((item, i) => {
-      const link = $(".work__link", item);
-      link.addEventListener("pointerenter", (e) => {
-        paint(Number(item.dataset.seed) || i + 1, i);
-        label.textContent = $(".work__title", item).textContent;
-        if (!on) { cx = px = e.clientX + 180; cy = py = e.clientY; }
-        on = true; preview.classList.add("is-on");
-        cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
-      });
-      link.addEventListener("pointermove", (e) => { px = e.clientX + 180; py = e.clientY; });
-      link.addEventListener("pointerleave", () => { on = false; preview.classList.remove("is-on"); });
-    });
-  }
 
   /* ───────── 7. Toolkit: render skills as tokens with ids ───────── */
   const tokens = $("[data-tokens]");
