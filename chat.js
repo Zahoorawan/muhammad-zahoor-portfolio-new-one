@@ -1,7 +1,14 @@
-/* Portfolio assistant: a chat window with an avatar that talks while it answers. */
+/* Portfolio assistant: live chat and voice chat, with an avatar that talks while it answers. */
 import { PROFILE } from "./profile.js";
+import { CHAT_ENDPOINT } from "./site-config.js";
 
-const ENDPOINT = window.PORTFOLIO_CHAT_ENDPOINT || "/api/chat";
+// Where live answers come from: the setting in site-config.js, or this site's own
+// /api/chat when it runs on Vercel. With neither, answers come from profile.js.
+const ENDPOINT =
+  window.PORTFOLIO_CHAT_ENDPOINT ||
+  CHAT_ENDPOINT ||
+  (/\.vercel\.app$/.test(location.hostname) ? "/api/chat" : "");
+
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -11,6 +18,7 @@ const store = {
 /* ───────── avatar (original drawing) ───────── */
 const avatarSVG = (cls) => `
 <svg class="avatar ${cls}" viewBox="0 0 64 64" aria-hidden="true">
+  <circle class="av-ring" cx="32" cy="33" r="30"/>
   <rect class="av-head" x="8" y="8" width="48" height="50" rx="18"/>
   <path class="av-hair" d="M14 24c3-11 11-16 20-16s17 6 18 15c-6-5-12-7-19-6-7 0-13 3-19 7z"/>
   <g class="av-eyes">
@@ -21,6 +29,9 @@ const avatarSVG = (cls) => `
   <circle class="av-cheek" cx="46" cy="40" r="3"/>
   <ellipse class="av-mouth" cx="32" cy="45" rx="5" ry="1"/>
 </svg>`;
+
+/* ───────── speech recognition (voice input) ───────── */
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
 /* ───────── markup ───────── */
 const root = document.createElement("div");
@@ -34,7 +45,7 @@ root.innerHTML = `
     <header class="bot__head">
       ${avatarSVG("avatar--lg")}
       <div class="bot__who">
-        <strong>Portfolio assistant</strong>
+        <strong>Portfolio assistant <span class="bot__live" data-live hidden>Live</span></strong>
         <span class="bot__state" data-state>Ask me anything about ${PROFILE.firstName}</span>
       </div>
       <button class="bot__icon" type="button" data-mute aria-pressed="false" aria-label="Mute voice">
@@ -45,6 +56,11 @@ root.innerHTML = `
       </button>
     </header>
     <ol class="bot__log" aria-live="polite" data-log></ol>
+    <div class="bot__voice" data-voicebar hidden>
+      <span class="bot__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span data-voicetext>Listening…</span>
+      <button type="button" data-voicestop>End voice chat</button>
+    </div>
     <div class="bot__chips" data-chips>
       <button type="button">Who is ${PROFILE.firstName}?</button>
       <button type="button">What is FinAI?</button>
@@ -53,7 +69,10 @@ root.innerHTML = `
     </div>
     <form class="bot__form" data-form>
       <label class="sr" for="bot-input">Your question</label>
-      <input id="bot-input" name="q" autocomplete="off" maxlength="600" placeholder="Type a question…" />
+      <input id="bot-input" name="q" autocomplete="off" maxlength="600" placeholder="Type or tap the mic…" />
+      <button type="button" class="bot__mic" data-mic aria-pressed="false" aria-label="Start voice chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+      </button>
       <button type="submit" aria-label="Send">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </button>
@@ -69,7 +88,13 @@ const form = $("[data-form]");
 const input = $("#bot-input");
 const stateEl = $("[data-state]");
 const muteBtn = $("[data-mute]");
+const micBtn = $("[data-mic]");
 const chips = $("[data-chips]");
+const voiceBar = $("[data-voicebar]");
+const voiceText = $("[data-voicetext]");
+const liveTag = $("[data-live]");
+const idleText = `Ask me anything about ${PROFILE.firstName}`;
+const setState = (t) => (stateEl.textContent = t);
 
 /* ───────── face animation ───────── */
 const mouths = [...root.querySelectorAll(".av-mouth")];
@@ -78,7 +103,6 @@ let talking = false, open = 0, target = 0, faceRaf = 0;
 
 const faceLoop = () => {
   if (talking) {
-    // flap at speech-like rhythm, nudged by word boundaries when the voice reports them
     if (Math.random() < 0.18) target = 0.25 + Math.random() * 0.75;
     if (Math.random() < 0.08) target = 0.05;
   } else target = 0;
@@ -95,7 +119,6 @@ const startTalking = () => {
 };
 const stopTalking = () => { talking = false; root.classList.remove("is-talking"); };
 
-// blink now and then
 const blink = () => {
   eyes.forEach((e) => e.classList.add("blink"));
   setTimeout(() => eyes.forEach((e) => e.classList.remove("blink")), 140);
@@ -103,20 +126,18 @@ const blink = () => {
 };
 if (!reduce) setTimeout(blink, 2000);
 
-/* ───────── voice ───────── */
+/* ───────── voice output: speak sentence by sentence as the answer streams in ───────── */
 const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
 let muted = store.get("bot-muted") === "1" || !synth;
 const setMute = (m) => {
-  muted = m;
-  muteBtn.setAttribute("aria-pressed", String(m));
-  muteBtn.setAttribute("aria-label", m ? "Turn voice on" : "Mute voice");
-  muteBtn.classList.toggle("is-muted", m);
-  store.set("bot-muted", m ? "1" : "0");
-  if (m && synth) synth.cancel();
+  muted = m || !synth;
+  muteBtn.setAttribute("aria-pressed", String(muted));
+  muteBtn.setAttribute("aria-label", muted ? "Turn voice on" : "Mute voice");
+  muteBtn.classList.toggle("is-muted", muted);
+  store.set("bot-muted", muted ? "1" : "0");
+  if (muted) stopSpeaking();
 };
-setMute(muted);
 if (!synth) muteBtn.hidden = true;
-muteBtn.addEventListener("click", () => setMute(!muted));
 
 let voice = null;
 const pickVoice = () => {
@@ -128,19 +149,45 @@ const pickVoice = () => {
 };
 if (synth) { pickVoice(); synth.addEventListener?.("voiceschanged", pickVoice); }
 
-const speak = (text) => new Promise((resolve) => {
-  if (muted || !synth) return resolve(false);
-  synth.cancel();
+let pending = 0;          // utterances queued or playing
+let onSpeechIdle = null;  // called when everything queued has been spoken
+const speechDone = () => {
+  pending = Math.max(0, pending - 1);
+  if (!pending) { stopTalking(); const f = onSpeechIdle; onSpeechIdle = null; f && f(); }
+};
+const say = (text) => {
+  text = text.replace(/\s+/g, " ").trim();
+  if (!text || muted || !synth) return;
   const u = new SpeechSynthesisUtterance(text);
   if (voice) u.voice = voice;
-  u.rate = 1.02; u.pitch = 1;
+  u.rate = 1.03;
   u.onstart = startTalking;
   u.onboundary = () => { target = 1; };
-  u.onend = u.onerror = () => { stopTalking(); resolve(true); };
+  u.onend = u.onerror = speechDone;
+  pending++;
   synth.speak(u);
-  // some browsers never fire onstart; animate anyway
   setTimeout(() => { if (synth.speaking) startTalking(); }, 250);
-});
+};
+function stopSpeaking() {
+  if (synth) synth.cancel();
+  pending = 0;
+  stopTalking();
+}
+const whenSpoken = () => new Promise((r) => { if (!pending) r(); else onSpeechIdle = r; });
+
+// splits streamed text into speakable sentences
+const sentencer = () => {
+  let buf = "";
+  return {
+    push(t) {
+      buf += t;
+      const parts = buf.split(/(?<=[.!?])\s+/);
+      buf = parts.pop();
+      parts.forEach(say);
+    },
+    flush() { say(buf); buf = ""; },
+  };
+};
 
 /* ───────── messages ───────── */
 const history = [];
@@ -152,41 +199,17 @@ const add = (who, text = "") => {
   log.scrollTop = log.scrollHeight;
   return li;
 };
-
-const typeOut = async (li, text) => {
-  if (reduce) { li.textContent = text; return; }
+const scroll = () => (log.scrollTop = log.scrollHeight);
+const typeOut = async (li, text, onWord) => {
+  if (reduce) { li.textContent = text; onWord && onWord(text); return; }
   const words = text.split(/(\s+)/);
-  for (let i = 0; i < words.length; i++) {
-    li.textContent += words[i];
-    log.scrollTop = log.scrollHeight;
-    await new Promise((r) => setTimeout(r, 28));
+  for (const w of words) {
+    li.textContent += w;
+    onWord && onWord(w);
+    scroll();
+    await new Promise((r) => setTimeout(r, 26));
   }
 };
-
-/* ───────── answers ───────── */
-let serverDown = false;
-const ask = async (msgs) => {
-  if (serverDown) return null;
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 20000);
-    const r = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: msgs }),
-      signal: ctrl.signal,
-    });
-    clearTimeout(t);
-    if (r.status === 404 || r.status === 405 || r.status === 503) { serverDown = true; return null; }
-    if (!r.ok) return null;
-    const data = await r.json();
-    return typeof data.reply === "string" ? data.reply : null;
-  } catch {
-    serverDown = true;
-    return null;
-  }
-};
-
 const has = (q, ...words) => words.some((w) => q.includes(w));
 const join = (arr) => (arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr.at(-1));
 
@@ -243,32 +266,100 @@ const localAnswer = (raw) => {
   return `Good question. I'm best on ${n} and this portfolio, so try asking about his work, his skills or how to contact him.`;
 };
 
+/* ───────── live answers (streamed from the server) ───────── */
+let live = !!ENDPOINT;
+if (live) liveTag.hidden = false;
+
+// Streams the reply into `li`. Returns the full text, or null if the live service isn't available.
+const streamAnswer = async (li, onText) => {
+  if (!live) return null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+      body: JSON.stringify({ messages: history, stream: true }),
+      signal: ctrl.signal,
+    });
+    if ([404, 405, 503].includes(r.status)) { live = false; liveTag.hidden = true; return null; }
+    if (!r.ok || !r.body) return null;
+
+    if (!(r.headers.get("content-type") || "").includes("event-stream")) {
+      const data = await r.json();
+      if (typeof data.reply !== "string") return null;
+      onText(data.reply);
+      return data.reply;
+    }
+
+    const reader = r.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "", full = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const block = buf.slice(0, i); buf = buf.slice(i + 2);
+        const line = block.split("\n").find((l) => l.startsWith("data:"));
+        if (!line) continue;
+        let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+        if (ev.t) { full += ev.t; onText(ev.t); }
+        if (ev.error && !full) return null;
+      }
+    }
+    return full.trim() || null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
+/* ───────── ask ───────── */
 let busy = false;
 const send = async (text) => {
   text = text.trim();
   if (!text || busy) return;
   busy = true;
   chips.hidden = true;
+  stopSpeaking();
   add("you", text);
   history.push({ role: "user", content: text });
-  stateEl.textContent = "Thinking…";
+  setState("Thinking…");
   root.classList.add("is-thinking");
   const li = add("bot");
   li.classList.add("is-typing");
 
-  const reply = (await ask(history)) || localAnswer(text);
-  history.push({ role: "assistant", content: reply });
+  const speech = sentencer();
+  let first = true;
+  const onText = (t) => {
+    if (first) { first = false; li.classList.remove("is-typing"); li.classList.add("is-streaming"); root.classList.remove("is-thinking"); setState("Answering…"); }
+    li.textContent += t;
+    speech.push(t);
+    if (muted) startTalking();
+    scroll();
+  };
 
-  root.classList.remove("is-thinking");
-  li.classList.remove("is-typing");
-  stateEl.textContent = "Speaking…";
-  const spoken = speak(reply);
-  if (muted) startTalking();
-  await typeOut(li, reply);
+  let reply = await streamAnswer(li, onText);
+  if (reply === null) {
+    li.textContent = "";
+    reply = localAnswer(text);
+    root.classList.remove("is-thinking");
+    li.classList.remove("is-typing");
+    setState("Answering…");
+    if (muted) startTalking();
+    await typeOut(li, reply, (w) => speech.push(w));
+  }
+  speech.flush();
+  li.classList.remove("is-streaming");
+  history.push({ role: "assistant", content: reply });
   if (muted) stopTalking();
-  await spoken;
-  stateEl.textContent = `Ask me anything about ${PROFILE.firstName}`;
+  await whenSpoken();
+  setState(idleText);
   busy = false;
+  if (voiceOn) listen();
 };
 
 form.addEventListener("submit", (e) => {
@@ -282,6 +373,57 @@ chips.addEventListener("click", (e) => {
   if (b) send(b.textContent);
 });
 
+/* ───────── voice chat: listen, answer aloud, listen again ───────── */
+let voiceOn = false, rec = null;
+const setVoice = (on) => {
+  voiceOn = on;
+  micBtn.setAttribute("aria-pressed", String(on));
+  micBtn.setAttribute("aria-label", on ? "End voice chat" : "Start voice chat");
+  root.classList.toggle("is-voice", on);
+  voiceBar.hidden = !on;
+  if (on) { setMute(false); listen(); }
+  else { try { rec && rec.abort(); } catch {} root.classList.remove("is-listening"); setState(idleText); }
+};
+const listen = () => {
+  if (!voiceOn || busy || !Recognition) return;
+  stopSpeaking();
+  rec = new Recognition();
+  rec.lang = navigator.language || "en-US";
+  rec.interimResults = true;
+  rec.continuous = false;
+  let heard = "";
+  rec.onstart = () => { root.classList.add("is-listening"); setState("Listening…"); voiceText.textContent = "Listening…"; };
+  rec.onresult = (e) => {
+    heard = [...e.results].map((r) => r[0].transcript).join(" ");
+    input.value = heard;
+    voiceText.textContent = heard;
+  };
+  rec.onerror = (e) => {
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      setVoice(false);
+      add("bot", "I can't hear you because the microphone is blocked. Allow it in your browser, or type your question instead.");
+    }
+  };
+  rec.onend = () => {
+    root.classList.remove("is-listening");
+    if (!voiceOn) return;
+    const q = heard.trim();
+    input.value = "";
+    if (q) { voiceText.textContent = "Thinking…"; send(q); }
+    else setTimeout(listen, 300); // heard nothing: keep listening
+  };
+  try { rec.start(); } catch { /* already started */ }
+};
+
+if (!Recognition) {
+  micBtn.disabled = true;
+  micBtn.title = "Voice input isn't supported in this browser. Try Chrome, Edge or Safari.";
+}
+micBtn.addEventListener("click", () => setVoice(!voiceOn));
+$("[data-voicestop]").addEventListener("click", () => setVoice(false));
+muteBtn.addEventListener("click", () => setMute(!muted));
+setMute(muted);
+
 /* ───────── open / close ───────── */
 let greeted = false;
 const setOpen = (o) => {
@@ -292,14 +434,14 @@ const setOpen = (o) => {
     input.focus();
     if (!greeted) {
       greeted = true;
-      const hello = `Hi, I'm the assistant on ${PROFILE.name}'s portfolio. Ask me about his work, his skills, or anything else.`;
+      const hello = `Hi, I'm the assistant on ${PROFILE.name}'s portfolio. Ask me anything, or tap the mic to talk.`;
       const li = add("bot");
       startTalking();
       typeOut(li, hello).then(() => setTimeout(stopTalking, 200));
     }
-  } else if (synth) {
-    synth.cancel();
-    stopTalking();
+  } else {
+    setVoice(false);
+    stopSpeaking();
   }
 };
 launch.addEventListener("click", () => setOpen(panel.hidden));
