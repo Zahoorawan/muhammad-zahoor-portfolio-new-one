@@ -982,3 +982,64 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hero__photo img { filter: saturate(0.85); transform: none; }
 }
+
+/* ───────── CHATBOT: live + voice ───────── */
+.bot__live {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  margin-left: 0.35rem; padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 0.72rem; font-weight: 600; vertical-align: 0.1em;
+}
+.bot__live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: dots 1.6s ease-in-out infinite; }
+.bot__live[hidden] { display: none; }
+
+.av-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-origin: 32px 33px; }
+.bot.is-listening .av-ring { opacity: 0.6; animation: ring 1.4s var(--ease-io) infinite; }
+@keyframes ring { from { transform: scale(0.85); opacity: 0.7; } to { transform: scale(1.12); opacity: 0; } }
+.bot.is-listening .av-eyes { transform: translate(0, -1.5px); }
+.bot.is-listening .av-cheek { opacity: 0.4; }
+
+.bot__form .bot__mic { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+.bot__form .bot__mic:hover { background: var(--bg); color: var(--accent); transform: none; }
+.bot__form .bot__mic[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.bot__form .bot__mic:disabled { opacity: 0.4; cursor: not-allowed; }
+.bot__form .bot__mic svg { fill: none; }
+
+.bot__voice {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin: 0 0.75rem 0.5rem; padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  color: var(--ink-2); font-size: 0.88rem;
+}
+.bot__voice[hidden] { display: none; }
+.bot__voice span[data-voicetext] { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bot__voice button {
+  min-height: 36px; padding: 0 0.7rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg); color: var(--ink); font: 500 0.8rem/1 var(--sans); cursor: pointer;
+}
+.bot__voice button:hover { border-color: var(--accent); color: var(--accent); }
+.bot__wave { display: inline-flex; align-items: center; gap: 3px; height: 18px; }
+.bot__wave i { width: 3px; height: 30%; border-radius: 2px; background: var(--accent); opacity: 0.5; }
+.bot.is-listening .bot__wave i, .bot.is-talking .bot__wave i { animation: bar 0.9s ease-in-out infinite; opacity: 1; }
+.bot__wave i:nth-child(2) { animation-delay: 0.12s; }
+.bot__wave i:nth-child(3) { animation-delay: 0.24s; }
+.bot__wave i:nth-child(4) { animation-delay: 0.36s; }
+.bot__wave i:nth-child(5) { animation-delay: 0.48s; }
+@keyframes bar { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+
+.msg.is-streaming::after {
+  content: "";
+  display: inline-block; width: 0.5em; height: 1em; margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent); opacity: 0.7;
+  animation: dots 0.9s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bot.is-listening .av-ring { animation: none; opacity: 0.6; }
+  .bot__wave i { animation: none !important; }
+}
