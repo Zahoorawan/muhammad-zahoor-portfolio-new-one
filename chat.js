@@ -1,6 +1,6 @@
 /* Portfolio assistant: live chat and voice chat, with an avatar that talks while it answers. */
-import { PROFILE } from "./profile.js?v=5";
-import { CHAT_ENDPOINT } from "./site-config.js?v=5";
+import { PROFILE } from "./profile.js?v=6";
+import { CHAT_ENDPOINT } from "./site-config.js?v=6";
 
 // Where live answers come from: the setting in site-config.js, or this site's own
 // /api/chat when it runs on Vercel. With neither, answers come from profile.js.
@@ -229,6 +229,8 @@ const localAnswer = (raw) => {
     return `${P.site.built} ${P.site.ideas[0]} ${P.site.ideas[2]}`;
   if (has(q, "skill", "stack", "tools", "technolog", "language", "framework"))
     return P.skills.length ? `${n} works with ${join(["Python", "PyTorch", "LangChain", "RAG", "AI agents", "computer vision", "scikit-learn", "React"])}. His full list of ${P.skills.length} skills is in the Toolkit section.` : notYet("skills");
+  if (has(q, "detector", "fake image", "ai image", "ai-generated", "ai generated", "deepfake", "real or"))
+    return `${n} has built two AI image detectors. ${P.projects[1].title} ${P.projects[1].what} The first version, ${P.projects[2].title}, was ${P.projects[2].what}`;
   if (has(q, "project", "work on", "working on", "his work", "work does"))
     return P.projects.length
       ? `${n}'s main project is ${P.projects[0].title}, ${P.projects[0].what} He has also built ${join(P.projects.slice(1).map((p) => p.title))}. They're all under Selected work, with links to GitHub.`

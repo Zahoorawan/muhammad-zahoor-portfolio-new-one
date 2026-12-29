@@ -29,8 +29,10 @@ export const PROFILE = {
   projects: [
     { title: "FinAI", year: "Dec 2026 to now", link: "https://github.com/Zahoorawan/FINAI",
       what: "his final-year project at Abasyn University: an AI personal finance assistant for Pakistan. It reads bank and wallet SMS, PDF and CSV statements and manual entries into one ledger, categorises spending, forecasts the month, warns about budgets and unusual activity, and answers questions by text, live voice and WhatsApp. Built with Python, FastAPI, PostgreSQL and a React web app." },
-    { title: "AI Image Detector", year: "Oct 2026 to now", link: "https://github.com/Zahoorawan/ai-image-detector",
-      what: "a CNN-based image classifier trained on the CIFAKE dataset to tell real images from AI-generated ones, in Python." },
+    { title: "AI Image Detector v2", year: "Dec 2026 to now", link: "https://github.com/Zahoorawan/AI-image-detector-new",
+      what: "tells real photos from images made by today's AI generators (GPT-image, Midjourney 6 and 7, Imagen 3 and 4, Flux, Stable Diffusion 3.5, Ideogram and more). It puts a real-or-AI classifier on a pretrained CLIP ViT-L/14 image encoder, trained on the OpenFake and Tiny-GenImage datasets covering dozens of generators, with JPEG, blur and resize augmentation so it can't cheat on file format. Tested on 20 newer generators it never saw in training, the first version (a linear probe) scores 82.9% balanced accuracy and ROC AUC 0.904, and 82.5% on real and AI images posted to Reddit. It still finds Midjourney 7 and Recraft v3 images hard. A fine-tuned version, training the last 4 CLIP blocks on a GPU, is in progress. It has a Gradio web app and a one-command run script." },
+    { title: "AI Image Detector v1", year: "Oct 2026 to now", link: "https://github.com/Zahoorawan/ai-image-detector",
+      what: "his first version: a CNN-based image classifier trained on the CIFAKE dataset (small 32 by 32 images from one older Stable Diffusion model) to tell real images from AI-generated ones, in Python." },
     { title: "Industrial Steel Defect Detection", year: "Oct 2026 to now", link: "https://github.com/Zahoorawan/industrial-steel-defect-detection",
       what: "a YOLO and PyTorch computer vision project that detects and boxes six kinds of steel surface defect (crazing, inclusion, patches, pitted surface, rolled-in scale and scratches), with a Streamlit app for uploading images." },
     { title: "CIFAR-10: MLP vs CNN", year: "Oct 2026 to now", link: "https://github.com/Zahoorawan/cifar10-mlp-vs-cnn",
