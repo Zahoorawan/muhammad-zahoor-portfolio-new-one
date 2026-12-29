@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500&display=swap&text=%D9%85%D8%AD%D9%85%D8%AF%20%D8%B8%DB%81%D9%88%D8%B1" />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <script>document.documentElement.classList.add("js")</script>
 
   <script type="application/ld+json">
@@ -138,7 +138,7 @@
       <header class="section__head build__head">
         <h2 id="build-h" class="section__title" data-reveal="wipe">What I build</h2>
         <ul class="build__stats" data-reveal>
-          <li><b data-count="4">4</b> projects on GitHub</li>
+          <li><b data-count="5">5</b> projects on GitHub</li>
           <li><b data-count="36">36</b> skills</li>
           <li><b>BS CS</b> class of 2027</li>
         </ul>
@@ -198,6 +198,20 @@
             </div>
           </a>
         </li>
+        <li class="card card--wide" data-reveal>
+          <a href="https://github.com/Zahoorawan/AI-image-detector-new" target="_blank" rel="noopener" class="card__link">
+            <figure class="card__media card__media--finai">
+              <img src="assets/projects/ai-detector-v2-generators.jpg" width="1400" height="660" loading="lazy" decoding="async"
+                   alt="Bar chart from the project's evaluation: the share of images classified correctly for each AI generator and for real photos, most generators never seen in training" />
+              <span class="card__tag mono" aria-hidden="true">Accuracy on each AI generator</span>
+            </figure>
+            <div class="card__body">
+              <h3 class="card__title">AI Image Detector v2</h3>
+              <p class="card__kind">Tells real photos from images made by today's AI generators, such as GPT-image, Midjourney, Imagen and Flux. A pretrained CLIP ViT-L/14 with a real-or-AI head, trained on dozens of generators and tested on 20 newer ones it never saw: 82.9% balanced accuracy, ROC AUC 0.904. A fine-tuned version is training now.</p>
+              <p class="card__meta"><span class="mono">2026</span><span>PyTorch · CLIP ViT-L/14 · OpenFake · Gradio</span><span class="card__arrow" aria-hidden="true">↗</span></p>
+            </div>
+          </a>
+        </li>
         <li class="card" data-reveal>
           <a href="https://github.com/Zahoorawan/ai-image-detector" target="_blank" rel="noopener" class="card__link">
             <figure class="card__media card__media--scan">
@@ -207,8 +221,8 @@
               <span class="card__tag mono" aria-hidden="true">Real or AI-generated?</span>
             </figure>
             <div class="card__body">
-              <h3 class="card__title">AI Image Detector</h3>
-              <p class="card__kind">A CNN in PyTorch, trained on the CIFAKE dataset, that classifies an image as real or AI-generated.</p>
+              <h3 class="card__title">AI Image Detector v1</h3>
+              <p class="card__kind">My first version: a CNN in PyTorch, trained on the CIFAKE dataset, that classifies an image as real or AI-generated.</p>
               <p class="card__meta"><span class="mono">2026</span><span>PyTorch · CNN · CIFAKE</span><span class="card__arrow" aria-hidden="true">↗</span></p>
             </div>
           </a>
@@ -386,8 +400,8 @@
 
   <div class="cursor" data-cursor aria-hidden="true"></div>
 
-  <script src="main.js?v=5" defer></script>
-  <script type="module" src="chat.js?v=5"></script>
+  <script src="main.js?v=6" defer></script>
+  <script type="module" src="chat.js?v=6"></script>
   <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
